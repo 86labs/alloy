@@ -12,6 +12,8 @@ Main (unreleased)
 
 ### Features
 
+- Add `otelcol.exporter.clickhouse` community component to export metrics, traces, and logs to ClickHouse. (@86labs)
+
 - Add `otelcol.connector.count` component to count the number of spans, metrics, and logs passing through it. (@hhertout)
 
 - A new `mimir.alerts.kubernetes` component which discovers `AlertmanagerConfig` Kubernetes resources and loads them into a Mimir instance. (@ptodev)
