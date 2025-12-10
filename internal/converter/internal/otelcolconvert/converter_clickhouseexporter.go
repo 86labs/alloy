@@ -7,7 +7,6 @@ import (
 	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/clickhouseexporter"
 	"go.opentelemetry.io/collector/component"
 	"go.opentelemetry.io/collector/component/componentstatus"
-	"go.opentelemetry.io/collector/config/configopaque"
 	"go.opentelemetry.io/collector/config/configtls"
 
 	"github.com/grafana/alloy/internal/component/otelcol"
@@ -63,7 +62,7 @@ func toClickHouseArguments(cfg *clickhouseexporter.Config) clickhouseconfig.Clic
 	return clickhouseconfig.ClickHouseArguments{
 		Endpoint:         cfg.Endpoint,
 		Username:         cfg.Username,
-		Password:         cfg.Password,
+		Password:         alloytypes.Secret(cfg.Password),
 		Database:         cfg.Database,
 		TLS:              toClickHouseTLSArguments(cfg.TLS),
 		ConnectionParams: cfg.ConnectionParams,

@@ -7,6 +7,7 @@ import (
 
 	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/clickhouseexporter"
 	otelcomponent "go.opentelemetry.io/collector/component"
+	"go.opentelemetry.io/collector/config/configopaque"
 	"go.opentelemetry.io/collector/config/configretry"
 	"go.opentelemetry.io/collector/exporter/exporterhelper"
 	"go.opentelemetry.io/collector/pipeline"
@@ -34,9 +35,9 @@ func init() {
 
 // Arguments configures the otelcol.exporter.clickhouse component.
 type Arguments struct {
-	Timeout        time.Duration                        `alloy:"timeout,attr,optional"`
-	Queue          otelcol.QueueArguments               `alloy:"sending_queue,block,optional"`
-	RetryOnFailure otelcol.RetryArguments               `alloy:"retry_on_failure,block,optional"`
+	Timeout        time.Duration          `alloy:"timeout,attr,optional"`
+	Queue          otelcol.QueueArguments `alloy:"sending_queue,block,optional"`
+	RetryOnFailure otelcol.RetryArguments `alloy:"retry_on_failure,block,optional"`
 
 	// ClickHouse specific configuration settings
 	ClickHouse clickhouseconfig.ClickHouseArguments `alloy:",squash"`
@@ -68,7 +69,7 @@ func (args Arguments) Convert() (otelcomponent.Config, error) {
 		},
 		Endpoint:         args.ClickHouse.Endpoint,
 		Username:         args.ClickHouse.Username,
-		Password:         args.ClickHouse.Password,
+		Password:         configopaque.String(args.ClickHouse.Password),
 		Database:         args.ClickHouse.Database,
 		TLS:              args.ClickHouse.TLS.Convert(),
 		ConnectionParams: args.ClickHouse.ConnectionParams,
@@ -83,7 +84,7 @@ func (args Arguments) Convert() (otelcomponent.Config, error) {
 		AsyncInsert:      args.ClickHouse.AsyncInsert,
 		// Use unsafe conversion because our MetricTablesConfig is structurally identical
 		// to clickhouseexporter.MetricTablesConfig, but we can't import the internal package.
-		MetricsTables:    *(*clickhouseexporter.MetricTablesConfig)(unsafe.Pointer(&metricsTables)),
+		MetricsTables: *(*clickhouseexporter.MetricTablesConfig)(unsafe.Pointer(&metricsTables)),
 	}
 
 	// Convert queue settings

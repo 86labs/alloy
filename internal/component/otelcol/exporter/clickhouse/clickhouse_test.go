@@ -7,7 +7,6 @@ import (
 
 	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/clickhouseexporter"
 	"github.com/stretchr/testify/require"
-	"go.opentelemetry.io/collector/config/configopaque"
 	"go.opentelemetry.io/collector/config/configretry"
 	"go.opentelemetry.io/collector/exporter/exporterhelper"
 
@@ -147,7 +146,7 @@ func TestConfigConversion(t *testing.T) {
 				},
 				Endpoint:         "clickhouse://custom-host:9000",
 				Username:         "default",
-				Password:         configopaque.String("secret"),
+				Password:         "secret",
 				Database:         "otel",
 				LogsTableName:    "custom_logs",
 				TracesTableName:  "custom_traces",

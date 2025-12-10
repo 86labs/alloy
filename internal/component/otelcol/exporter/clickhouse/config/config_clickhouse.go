@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/clickhouseexporter"
-	"go.opentelemetry.io/collector/config/configopaque"
 	"go.opentelemetry.io/collector/config/configtls"
 
 	"github.com/grafana/alloy/internal/component/otelcol"
+	"github.com/grafana/alloy/syntax/alloytypes"
 )
 
 // TableEngineArguments defines the ENGINE string value when creating the table.
@@ -115,7 +115,7 @@ type ClickHouseArguments struct {
 	Username string `alloy:"username,attr,optional"`
 
 	// Password is the authentication password.
-	Password configopaque.String `alloy:"password,attr,optional"`
+	Password alloytypes.Secret `alloy:"password,attr,optional"`
 
 	// Database is the database name to export to.
 	Database string `alloy:"database,attr,optional"`
@@ -161,12 +161,12 @@ type ClickHouseArguments struct {
 
 func (args *ClickHouseArguments) SetToDefault() {
 	*args = ClickHouseArguments{
-		Database:        "default",
-		LogsTableName:   "otel_logs",
-		TracesTableName: "otel_traces",
-		TTL:             0,
-		CreateSchema:    true,
-		AsyncInsert:     true,
+		Database:         "default",
+		LogsTableName:    "otel_logs",
+		TracesTableName:  "otel_traces",
+		TTL:              0,
+		CreateSchema:     true,
+		AsyncInsert:      true,
 		ConnectionParams: map[string]string{},
 	}
 	args.TableEngine.SetToDefault()
